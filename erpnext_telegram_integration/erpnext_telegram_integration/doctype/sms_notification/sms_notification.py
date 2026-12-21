@@ -251,6 +251,9 @@ def run_sms_notifications(doc, method):
     if frappe.flags.in_import or frappe.flags.in_patch or frappe.flags.in_install:
         return
 
+    if not frappe.db.table_exists("SMS Notification"):
+        return
+
     if doc.flags.sms_notifications_executed == None:
         doc.flags.sms_notifications_executed = []
 
