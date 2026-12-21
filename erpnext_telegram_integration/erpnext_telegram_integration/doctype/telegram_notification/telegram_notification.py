@@ -297,6 +297,9 @@ def run_telegram_notifications(doc, method):
     if frappe.flags.in_import or frappe.flags.in_patch or frappe.flags.in_install:
         return
 
+    if not frappe.db.table_exists("Telegram Notification"):
+        return
+
     if doc.flags.tel_notifications_executed == None:
         doc.flags.tel_notifications_executed = []
 
